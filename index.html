@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Forgive Me?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: pink;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #d6336c;
+      margin-bottom: 30px;
+    }
+    #buttons {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 1.5rem;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+    }
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+      position: relative;
+    }
+    #finalMessage {
+      font-size: 2rem;
+      color: #d6336c;
+      display: none;
+      margin-top: 20px;
+    }
+    #catImage {
+      display: none;
+      margin-top: 20px;
+      width: 200px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">Will you forgive me?</h1>
+  <div id="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+  <div id="finalMessage">Yayyyy i kneww itt thankk youu namiii!!!!!♥️♥️</div>
+  <img id="catImage" src="cat_with_rose.jpg" alt="Cute cat" />
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const finalMessage = document.getElementById('finalMessage');
+    const question = document.getElementById('question');
+    const catImage = document.getElementById('catImage');
+
+    // Move the No button randomly
+    noBtn.addEventListener('mouseover', () => {
+      const i = Math.floor(Math.random() * 300);
+      const j = Math.floor(Math.random() * 300);
+      noBtn.style.position = 'absolute';
+      noBtn.style.top = i + 'px';
+      noBtn.style.left = j + 'px';
+    });
+
+    // When Yes is clicked
+    yesBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      document.getElementById('buttons').style.display = 'none';
+      finalMessage.style.display = 'block';
+      catImage.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
